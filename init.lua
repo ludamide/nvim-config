@@ -387,6 +387,8 @@ do
         },
       },
     },
+    clangd = {},
+    rust_analyzer = {},
   }
 
   vim.pack.add {
@@ -405,7 +407,9 @@ do
 
   -- Ensure servers and tools above are installed
   local ensure_installed = vim.tbl_keys(servers or {})
-  -- vim.list_extend(ensure_installed, {})
+  vim.list_extend(ensure_installed, {
+    'clang-format',
+  })
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
   for name, server in pairs(servers) do
@@ -423,6 +427,7 @@ do
       -- Specifies filetypes to autoformat on save
       local enabled_filetypes = {
         lua = true,
+        c = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -435,6 +440,8 @@ do
     },
     formatters_by_ft = {
       lua = { 'stylua' },
+      c = { 'clang-format' },
+      rust = { 'rustfmt' },
     },
   }
 
