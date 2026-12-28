@@ -388,7 +388,15 @@ do
       },
     },
     clangd = {},
-    rust_analyzer = {},
+    rust_analyzer = {
+      settings = {
+        ['rust-analyzer'] = {
+          check = {
+            command = 'clippy',
+          },
+        },
+      },
+    },
   }
 
   vim.pack.add {
@@ -428,6 +436,7 @@ do
       local enabled_filetypes = {
         lua = true,
         c = true,
+        rust = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
