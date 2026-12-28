@@ -547,6 +547,19 @@ do
   vim.pack.add { { src = gh 'akinsho/toggleterm.nvim', version = vim.version.range '*' } }
   require('toggleterm').setup {
     direction = 'float',
+    open_mapping = '<M-t>',
+    insert_mappings = true,
+    terminal_mappings = true,
+    persist_mode = false,
+    start_in_insert = true,
+    on_open = function(term)
+      local opts = { buffer = term.bufnr, silent = true }
+      -- press 'q' in normal mode to hide the terminal
+      vim.keymap.set('n', 'q', '<cmd>close<CR>', opts)
+      -- avoid leaving the terminal keeping it open
+      for _, key in ipairs { '<C-h>', '<C-j>', '<C-k>', '<C-l>' } do
+        vim.keymap.set('n', key, '<Nop>', opts)
+      end
+    end,
   }
-  vim.keymap.set('n', '<leader>tt', '<cmd>ToggleTerm<CR>', { desc = '[T]oggle [T]erminal' })
 end
